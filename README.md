@@ -12,6 +12,8 @@ Episode Success requires matching classes and bounding-box IoU ≥ 0.75, zero re
 
 ## Course data
 
+[Open the AnnotRepair-Bench site](https://annotrepair-bench.bsw8369.chatgpt.site).
+
 [Download the released AnnotRepair public input bundle](https://drive.google.com/drive/folders/1yUAQsYwvGfaRrWsIUU7eho4blo2z3im5). Keep its directory structure when extracting the download into `data/AnnotRepair_public`:
 
 ```text
@@ -26,11 +28,11 @@ The course bundle contains 60 test episodes from 10 sources: DeepFruits, DFG Tra
 
 ## Course result
 
-| Model | Episode Success | Verified replays | Normal finishes |
-| --- | ---: | ---: | ---: |
-| Qwen3.5-4B | 13 / 60 (21.7%) | 60 / 60 | 60 / 60 |
+| Model | Episode Success | Normal finishes |
+| --- | ---: | ---: |
+| Qwen3.5-4B | 13 / 60 (21.7%) | 60 / 60 |
 
-This is a source-relative replay of a course subset selected with knowledge of prior outcomes. It uses frozen trajectories from the prior run. The score describes that subset and is ineligible for official ranking.
+The score is source-relative and describes the 60-episode course subset. Subset selection took episode outcomes into account, so the result is ineligible for official ranking.
 
 ## Run locally
 
