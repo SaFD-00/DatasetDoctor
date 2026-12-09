@@ -1,0 +1,8 @@
+{
+  "source_key": "kitti",
+  "profile_version": "1",
+  "matching": "native label and one-to-one envelope IoU",
+  "group": "source_group_box_restoration",
+  "neutral": "DontCare, prediction intersection / prediction area > 0.7 for Car and > 0.5 for Pedestrian/Cyclist after scored matching; Van, Truck, Tram, Person_sitting and Misc remain scored without DontCare neutralization because KITTI does not define their thresholds; unsupported class overlaps fail",
+  "reference": "https://github.com/bostondiditeam/kitti/blob/71d51b8a66c9226369797d437315c3ca2b56f312/resources/devkit_object/cpp/evaluate_object.cpp"
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "name": "create_annotation",
+    "description": "Create one annotation.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "label",
+        "bbox"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "edit_annotation",
+    "description": "Change the label or box of one current annotation.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "annotation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "annotation_id"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "label"
+          ]
+        },
+        {
+          "required": [
+            "bbox"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "delete_annotation",
+    "description": "Delete one current annotation.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "annotation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "annotation_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revert",
+    "description": "Restore an earlier active revision and discard later states.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "revision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "finish",
+    "description": "Finish with the current state.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+]

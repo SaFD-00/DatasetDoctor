@@ -1,0 +1,7 @@
+{
+  "source_key": "rdd",
+  "profile_version": "1",
+  "matching": "native label and one-to-one envelope IoU",
+  "group": "source_group_box_restoration",
+  "neutral": "none; unsupported ignored roles fail"
+}

@@ -1,0 +1,333 @@
+# Total image count / 전체 이미지 수: change this one number.
+total_images: 500
+settings:
+  seed: 42
+  cache_dir: ../data/.collector_cache
+  output_dir: ../data/raw
+  timeout_seconds: 60
+  max_download_gb: 20
+  max_candidate_attempts: 200
+datasets:
+  coco:
+    name: COCO 2017
+    prefix: coco
+    version: '2017'
+    splits: all
+    official_url: https://cocodataset.org/#download
+    license_evidence_url: https://cocodataset.org/#termsofuse
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    annotation:
+      path: archives/annotations_trainval2017.zip
+      url: http://images.cocodataset.org/annotations/annotations_trainval2017.zip
+      remote_zip: true
+    annotation_member: annotations/instances_val2017.json
+    images_dir: null
+    images_archive: null
+    require_attribution: true
+    cc_by_only: true
+    annotation_creator: COCO Consortium
+  open_images:
+    name: Open Images V7
+    prefix: oi
+    version: V7
+    splits: all
+    official_url: https://storage.googleapis.com/openimages/web/download_v7.html
+    license_evidence_url: https://storage.googleapis.com/openimages/web/factsfigures_v7.html#licenses
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    annotation:
+      path: annotations/validation-annotations-bbox.csv
+      url: https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv
+    classes:
+      path: annotations/oidv7-class-descriptions-boxable.csv
+      url: https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions-boxable.csv
+    image_info:
+      path: annotations/validation-images-with-rotation.csv
+      url: https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv
+    images_dir: null
+    images_archive: null
+    require_attribution: true
+    cc_by_only: true
+    annotation_creator: Google LLC / Open Images annotation contributors
+  taco:
+    name: TACO
+    prefix: taco
+    version: Zenodo-3587843-v1.0
+    splits: all
+    official_url: https://github.com/pedropro/TACO
+    license_evidence_url: https://zenodo.org/records/3587843
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    annotation:
+      path: archives/TACO.zip
+      url: https://zenodo.org/records/3587843/files/TACO.zip
+      remote_zip: true
+    image_url_field: flickr_url
+    images_dir: null
+    images_archive:
+      path: archives/TACO.zip
+      url: https://zenodo.org/records/3587843/files/TACO.zip
+      remote_zip: true
+    require_attribution: true
+    annotation_member: TACO/data/annotations.json
+    image_license: CC-BY-4.0
+    image_license_url: https://creativecommons.org/licenses/by/4.0/
+    resolve_photo_author: true
+    annotation_creator: Pedro F. Proenca; Pedro Simoes
+  pet:
+    name: Oxford-IIIT Pet
+    prefix: pet
+    version: original
+    splits: all
+    annotation_scope: animal_head_with_original_image_breed_label
+    official_url: https://www.robots.ox.ac.uk/~vgg/data/pets/
+    annotation_license: CC-BY-SA-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    image_license: CC-BY-SA-4.0
+    image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    annotation:
+      path: archives/oxford-iiit-pet.tgz
+      url: https://s3.amazonaws.com/fast-ai-imageclas/oxford-iiit-pet.tgz?download=1
+    images_archive:
+      path: archives/oxford-iiit-pet.tgz
+      url: https://s3.amazonaws.com/fast-ai-imageclas/oxford-iiit-pet.tgz?download=1
+    images_dir: null
+    require_attribution: true
+    image_creator: Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+      / original image owners
+    license_evidence_url: https://www.robots.ox.ac.uk/~vgg/data/pets/
+    annotation_creator: Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+      / original image owners
+  kitti:
+    name: KITTI Object Detection
+    prefix: kitti
+    version: object-2012
+    splits: all
+    official_url: https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=2d
+    license_evidence_url: https://www.cvlibs.net/datasets/kitti/
+    annotation_license: CC-BY-NC-SA-3.0
+    annotation_license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    image_license: CC-BY-NC-SA-3.0
+    image_license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    image_creator: Karlsruhe Institute of Technology and Toyota Technological Institute
+      at Chicago
+    annotation:
+      path: archives/data_object_label_2.zip
+      url: https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_label_2.zip?download=1
+    images_archive:
+      path: archives/data_object_image_2.zip
+      url: https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip
+      remote_zip: true
+    images_dir: null
+    require_attribution: true
+    annotation_creator: Karlsruhe Institute of Technology and Toyota Technological
+      Institute at Chicago
+  visdrone:
+    name: VisDrone2019-DET
+    prefix: visdrone
+    version: 2019-DET
+    splits: all
+    official_url: https://github.com/VisDrone/VisDrone-Dataset
+    license_evidence_url: https://aiskyeye.com/data-protection/
+    annotation_license: CC-BY-NC-SA-3.0
+    annotation_license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    image_license: CC-BY-NC-SA-3.0
+    image_license_url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    image_creator: AISKYEYE team, Tianjin University
+    annotation:
+      path: archives/VisDrone2019-DET-val.zip
+      url: https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-val.zip?download=1
+    images_dir: null
+    images_archive: null
+    require_attribution: true
+    annotation_creator: AISKYEYE team, Tianjin University
+    split_assets:
+      train:
+        annotation: &id001
+          path: archives/VisDrone2019-DET-train.zip
+          url: https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-train.zip?download=1&annotrepair_full=1
+        images_archive: *id001
+        mirror_provenance:
+          publisher: VisDrone/AISKYEYE
+          publisher_source: https://github.com/VisDrone/VisDrone-Dataset#download
+          mirror: Ultralytics assets v0.0.0
+          mirror_documentation: https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/VisDrone.yaml
+          note: Unconverted source ZIP, version and native member layout verified
+            from actual archive; no claim of official whole-archive hash equality.
+      test-dev:
+        annotation: &id002
+          path: archives/VisDrone2019-DET-test-dev.zip
+          url: https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-test-dev.zip?download=1&annotrepair_full=1
+        images_archive: *id002
+        mirror_provenance:
+          publisher: VisDrone/AISKYEYE
+          publisher_source: https://github.com/VisDrone/VisDrone-Dataset#download
+          mirror: Ultralytics assets v0.0.0
+          mirror_documentation: https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/VisDrone.yaml
+          note: Unconverted source ZIP, version and native member layout verified
+            from actual archive; no claim of official whole-archive hash equality.
+      test-challenge:
+        annotation: &id003
+          path: archives/VisDrone2019-DET-test-challenge.zip
+          url: https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-test-challenge.zip?download=1&annotrepair_full=1
+        images_archive: *id003
+        mirror_provenance:
+          publisher: VisDrone/AISKYEYE
+          publisher_source: https://github.com/VisDrone/VisDrone-Dataset#download
+          mirror: Ultralytics assets v0.0.0
+          mirror_documentation: https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/VisDrone.yaml
+          note: Unconverted source ZIP, version and native member layout verified
+            from actual archive; no claim of official whole-archive hash equality.
+  dfg:
+    name: DFG Traffic Sign
+    prefix: dfg
+    version: '1.02'
+    splits: all
+    subset: original_not_augmented
+    official_url: https://vicos.si/resources/dfg/
+    annotation_license: CC-BY-NC-SA-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    image_license: CC-BY-NC-SA-4.0
+    image_license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    image_creator: DFG Consulting d.o.o. / ViCoS Lab
+    annotation:
+      path: archives/DFG-tsd-annot-json.zip
+      url: https://data.vicos.si/skokec/villard/DFG-tsd-annot-json.zip?download=1
+    annotation_member: train.json
+    images_dir: null
+    images_archive:
+      path: archives/JPEGImages.tar.bz2
+      url: https://data.vicos.si/skokec/villard/JPEGImages.tar.bz2
+      stream_tar: true
+    require_attribution: true
+    annotation_creator: DFG Consulting d.o.o. / ViCoS Lab
+  gwhd:
+    name: Global Wheat Head Dataset 2021
+    prefix: gwhd
+    version: 2021-1.0
+    splits: all
+    official_url: https://zenodo.org/records/5092309
+    license_evidence_url: https://zenodo.org/api/records/5092309
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_license: CC-BY-4.0
+    image_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_creator: Etienne David and Global Wheat Head Dataset contributors
+    annotation:
+      path: archives/gwhd_2021.zip
+      url: https://zenodo.org/records/5092309/files/gwhd_2021.zip
+      remote_zip: true
+    annotation_member: competition_train.csv
+    images_dir: null
+    images_archive:
+      path: archives/gwhd_2021.zip
+      url: https://zenodo.org/records/5092309/files/gwhd_2021.zip
+      remote_zip: true
+    require_attribution: true
+    annotation_creator: Etienne David and Global Wheat Head Dataset contributors
+  deepfruits:
+    name: DeepFruits
+    prefix: deepfruits
+    version: 2016-v1
+    splits: all
+    subset: capsicum
+    coordinate_convention_status: documented
+    official_url: https://zenodo.org/records/2682636
+    license_evidence_url: https://zenodo.org/api/records/2682636
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_license: CC-BY-4.0
+    image_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_creator: Inkyu Sa; Zongyuan Ge; Feras Dayoub; Ben Upcroft; Tristan Perez;
+      Chris McCool
+    annotation:
+      path: archives/deepFruits_dataset.zip
+      url: https://zenodo.org/records/2682636/files/deepFruits_dataset.zip
+      remote_zip: true
+    annotation_member: deepFruits_dataset/datasets/capsicum/train_RGB.txt
+    images_dir: null
+    images_archive:
+      path: archives/deepFruits_dataset.zip
+      url: https://zenodo.org/records/2682636/files/deepFruits_dataset.zip
+      remote_zip: true
+    require_attribution: true
+    annotation_creator: Inkyu Sa; Zongyuan Ge; Feras Dayoub; Ben Upcroft; Tristan
+      Perez; Chris McCool
+  wgisd:
+    name: Embrapa WGISD
+    prefix: wgisd
+    version: 6910edc5ae3aae8c20062941b1641821f0c30127
+    splits: all
+    annotation_scope: grape_clusters
+    official_url: https://github.com/thsant/wgisd
+    license_evidence_url: https://github.com/thsant/wgisd#what-license-if-any-is-it-distributed-under
+    annotation_license: CC-BY-NC-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by-nc/4.0/
+    image_license: CC-BY-NC-4.0
+    image_license_url: https://creativecommons.org/licenses/by-nc/4.0/
+    image_creator: Embrapa WGISD dataset creators / Thiago T. Santos et al.
+    require_attribution: true
+    annotation:
+      path: annotations/train.txt
+      url: https://raw.githubusercontent.com/thsant/wgisd/6910edc5ae3aae8c20062941b1641821f0c30127/train.txt
+    classes:
+      path: annotations/classes.txt
+      url: https://raw.githubusercontent.com/thsant/wgisd/6910edc5ae3aae8c20062941b1641821f0c30127/classes.txt
+    label_url_template: https://raw.githubusercontent.com/thsant/wgisd/6910edc5ae3aae8c20062941b1641821f0c30127/data/{image_id}.txt
+    image_url_template: https://raw.githubusercontent.com/thsant/wgisd/6910edc5ae3aae8c20062941b1641821f0c30127/data/{image_id}.jpg
+    yolo_format: cxcywh_normalized
+    annotation_creator: Embrapa WGISD dataset creators / Thiago T. Santos et al.
+  fruits:
+    name: Fruits Dataset - Johnatan Valencia
+    prefix: fruits
+    version: 7d00aa4b6417858053e53d95f5685cc414c2b9ba
+    splits: all
+    annotation_scope: source_annotated_apples_carrots_oranges
+    official_url: https://huggingface.co/datasets/johnatanvq/fruits-dataset
+    license_evidence_url: https://huggingface.co/datasets/johnatanvq/fruits-dataset#license
+    annotation_license: CC-BY-4.0
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_license: CC-BY-4.0
+    image_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_creator: Johnatan Valencia (johnatanvq)
+    require_attribution: true
+    annotation:
+      path: annotations/repository_tree.json
+      url: https://huggingface.co/api/datasets/johnatanvq/fruits-dataset/tree/7d00aa4b6417858053e53d95f5685cc414c2b9ba?recursive=true&limit=1000
+    classes:
+      path: annotations/classes.txt
+      url: https://huggingface.co/datasets/johnatanvq/fruits-dataset/resolve/7d00aa4b6417858053e53d95f5685cc414c2b9ba/fruitsData/classes.txt
+    label_url_template: https://huggingface.co/datasets/johnatanvq/fruits-dataset/resolve/7d00aa4b6417858053e53d95f5685cc414c2b9ba/fruitsData/labels/{image_id}.txt
+    image_url_template: https://huggingface.co/datasets/johnatanvq/fruits-dataset/resolve/7d00aa4b6417858053e53d95f5685cc414c2b9ba/fruitsData/images/{image_id}.jpg
+    yolo_format: cxcywh_normalized_exif
+    annotation_creator: Johnatan Valencia (johnatanvq)
+  rdd:
+    name: RDD2022 - Czech training subset
+    prefix: rdd
+    version: RDD2022-figshare21431547
+    splits: all
+    subset: Czech
+    annotation_scope: road_damage
+    official_url: https://github.com/sekilab/RoadDamageDetector
+    license_evidence_url: https://github.com/sekilab/RoadDamageDetector#license
+    annotation_license: CC-BY-4.0 (Figshare record)
+    annotation_license_url: https://creativecommons.org/licenses/by/4.0/
+    image_license: CC-BY-SA-4.0 (original author terms)
+    image_license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    image_creator: Deeksha Arya, Hiroya Maeda, Sanjay Kumar Ghosh, Durga Toshniwal,
+      Yoshihide Sekimoto
+    require_attribution: true
+    annotation:
+      path: archives/RDD2022.zip
+      url: https://ndownloader.figshare.com/files/38030910
+      remote_zip: true
+      inner_member: RDD2022/Czech.zip
+    images_archive:
+      path: archives/RDD2022.zip
+      url: https://ndownloader.figshare.com/files/38030910
+      remote_zip: true
+      inner_member: RDD2022/Czech.zip
+    annotation_creator: Deeksha Arya, Hiroya Maeda, Sanjay Kumar Ghosh, Durga Toshniwal,
+      Yoshihide Sekimoto
+    annotation_policy_url: https://github.com/sekilab/RoadDamageDetector/blob/master/RoadDamageDatasetTutorial.ipynb

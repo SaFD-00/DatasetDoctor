@@ -1,0 +1,8 @@
+{
+  "source_key": "visdrone",
+  "profile_version": "1",
+  "matching": "native label and one-to-one envelope IoU",
+  "group": "source_group_box_restoration",
+  "neutral": "ignored-region union raster map >= 0.5 before scoring ground truth and predictions",
+  "reference": "https://github.com/VisDrone/VisDrone2018-DET-toolkit/blob/005445782213e20cb91bc50a597db3dd949e749a/utils/dropObjectsInIgr.m"
+}

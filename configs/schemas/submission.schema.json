@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "annotrepair-submission-v1"
+    },
+    "dataset_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "episode_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "image_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "bbox"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10000
+          },
+          "termination": {
+            "enum": [
+              "finished",
+              "timeout",
+              "budget_exceeded",
+              "agent_error",
+              "interrupted"
+            ]
+          },
+          "tool_calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wall_time_s": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "episode_id",
+          "image_id",
+          "annotations",
+          "termination",
+          "tool_calls",
+          "wall_time_s"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "dataset_fingerprint",
+    "episodes"
+  ],
+  "additionalProperties": false
+}

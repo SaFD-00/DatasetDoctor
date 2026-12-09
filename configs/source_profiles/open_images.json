@@ -1,0 +1,9 @@
+{
+  "source_key": "open_images",
+  "profile_version": "1",
+  "matching": "native label and one-to-one envelope IoU",
+  "group": "source_group_box_restoration",
+  "neutral": "unverified image-level classes; verified positives and negatives use hierarchy for coverage",
+  "reference": "https://storage.googleapis.com/openimages/web/evaluation.html",
+  "coverage_revision": "open-images-v7-human-verified-boxable-v1"
+}

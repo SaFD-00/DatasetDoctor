@@ -1,0 +1,18 @@
+{
+  "version": "1",
+  "mappings": [
+    {
+      "common_class_id": "vehicle.car",
+      "mapping_relation": "exact",
+      "source_labels": [
+        "coco:car",
+        "kitti:Car"
+      ],
+      "source_versions": [
+        "COCO 2017",
+        "KITTI object detection"
+      ],
+      "basis": "Both native categories denote cars; bbox scope remains source-defined."
+    }
+  ]
+}
